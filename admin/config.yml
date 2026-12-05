@@ -1,0 +1,33 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/yosab-site   # <- change to your GitHub username/repository
+  branch: main
+media_folder: "images"
+public_folder: "/images"
+collections:
+  - name: "articles"
+    label: "Articles"
+    files:
+      - name: "articles"
+        label: "All articles"
+        file: "content/articles.json"
+        fields:
+          - label: "Articles"
+            name: "articles"
+            widget: "list"
+            summary: "{{fields.title_am}}"
+            fields:
+              - label: "Category"
+                name: "cat"
+                widget: "select"
+                options:
+                  - {label: "Podcast", value: "podcast"}
+                  - {label: "Counseling", value: "counseling"}
+                  - {label: "Spiritual", value: "spiritual"}
+                  - {label: "Stories", value: "stories"}
+              - {label: "Title (Amharic)", name: "title_am", widget: "string"}
+              - {label: "Short summary (Amharic, optional)", name: "summary_am", widget: "text", required: false}
+              - {label: "Full text (Amharic)", name: "body_am", widget: "text"}
+              - {label: "Title (English, optional)", name: "title_en", widget: "string", required: false}
+              - {label: "Short summary (English, optional)", name: "summary_en", widget: "text", required: false}
+              - {label: "Full text (English, optional)", name: "body_en", widget: "text", required: false}
