@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: naol13/yosab-site   # <- change to your GitHub username/repository
+  repo: YOUR-GITHUB-USERNAME/yosab-site   # <- change to your GitHub username/repository
   branch: main
 media_folder: "images"
 public_folder: "/images"
@@ -22,7 +22,7 @@ collections:
                 widget: "select"
                 options:
                   - {label: "Podcast", value: "podcast"}
-                  - {label: "Counseling", value: "counseling"}
+                  - {label: "Mental Health", value: "counseling"}
                   - {label: "Spiritual", value: "spiritual"}
                   - {label: "Stories", value: "stories"}
               - {label: "Title (Amharic)", name: "title_am", widget: "string"}
@@ -32,3 +32,5 @@ collections:
               - {label: "Short summary (English, optional)", name: "summary_en", widget: "text", required: false}
               - {label: "Full text (English, optional)", name: "body_en", widget: "text", required: false}
               - {label: "Hide from website (draft)", name: "hidden", widget: "boolean", default: false, required: false}
+              - {label: "Cover image (optional)", name: "image", widget: "image", required: false}
+              - {label: "Telegram ID (do not change)", name: "tg_id", widget: "hidden", required: false}
