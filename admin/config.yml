@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/yosab-site   # <- change to your GitHub username/repository
+  repo: naol13/yosab-site   # <- change to your GitHub username/repository
   branch: main
 media_folder: "images"
 public_folder: "/images"
