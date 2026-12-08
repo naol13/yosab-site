@@ -336,7 +336,7 @@ var pg=document.createElement("div");pg.id="pg";document.body.appendChild(pg);
 addEventListener("scroll",function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;pg.style.width=(m>0?h.scrollTop/m*100:0)+"%"},{passive:true});
 render();
 /* Loads articles from content/articles.json (edited by the CMS at /admin). Falls back to the built-in CONTENT above. */
-fetch("content/articles.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.articles||!j.articles.length)return;CONTENT.articles=j.articles.map(function(a){return{cat:a.cat,am:{t:a.title_am,d:a.summary_am,b:a.body_am},en:{t:a.title_en,d:a.summary_en,b:a.body_en}}});CONTENT.categories=[];CONTENT.articles.forEach(function(a){if(CONTENT.categories.indexOf(a.cat)<0)CONTENT.categories.push(a.cat)});render()}).catch(function(){});
+fetch("content/articles.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.articles||!j.articles.length)return;CONTENT.articles=j.articles.filter(function(a){return !a.hidden}).map(function(a){return{cat:a.cat,am:{t:a.title_am,d:a.summary_am,b:a.body_am},en:{t:a.title_en,d:a.summary_en,b:a.body_en}}});CONTENT.categories=[];CONTENT.articles.forEach(function(a){if(CONTENT.categories.indexOf(a.cat)<0)CONTENT.categories.push(a.cat)});render()}).catch(function(){});
 </script>
 </body>
 </html>
