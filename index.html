@@ -97,7 +97,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid #2dbe3c;outline-offset
 @media(max-width:760px){.bk{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
 .calm{text-align:center;max-width:560px;margin:auto}
 #media .grid{display:none}
-.tiktok-embed{margin:0 auto!important;max-width:325px;width:100%}
+.vcar{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;max-width:900px}
+.vtrack{position:relative;width:100%;max-width:325px;height:640px;overflow:visible}
+.vtrack .tiktok-embed{position:absolute;left:50%;top:0;margin:0 0 0 -162px!important;width:325px;max-width:325px;transition:transform .55s ease,opacity .55s ease,filter .55s ease;filter:saturate(.7)}
+.vtrack .tiktok-embed.act{filter:none;box-shadow:0 0 0 2px #2dbe3c,0 0 60px rgba(45,190,60,.35);border-radius:14px}
+.va{flex:none;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(45,190,60,.5);background:rgba(255,255,255,.06);color:#6df07a;font-size:26px;line-height:1;padding:0;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vdots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.vdots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.25);cursor:pointer;transition:width .3s,background .3s}
+.vdots i.on{width:24px;background:#2dbe3c}
+@media(max-width:600px){.vcar{gap:4px}.va{width:36px;height:36px;font-size:22px}.vtrack{max-width:100%;height:620px}.vtrack .tiktok-embed{width:min(325px,78vw);margin-left:calc(min(325px,78vw)/-2)!important;max-width:none}}
 .bw{position:relative;width:240px;height:240px;margin:6px auto 14px;display:grid;place-items:center}
 .bc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6df07a,#1d9a2a);box-shadow:0 0 70px rgba(45,190,60,.5);transform:scale(.6);transition:transform 4s ease-in-out}
 .bw span{position:relative;color:#04120a;font-weight:700;padding:0 24px;font-size:17px}
@@ -215,7 +223,8 @@ html{scroll-padding-top:84px}
 
 <section id="media">
 <h2 data-i="nMedia"></h2>
-<div class="vids" id="vids"></div>
+<div class="vcar" id="vcar"><button type="button" class="va" id="vp" aria-label="Previous video">&#8249;</button><div class="vtrack" id="vids"></div><button type="button" class="va" id="vn" aria-label="Next video">&#8250;</button></div>
+<div class="vdots" id="vdots"></div>
 <div class="grid">
 <div class="card"><h3 data-i="yt"></h3><p><a href="https://www.youtube.com/@Yosab29" target="_blank" rel="noopener" data-i="open"></a></p></div>
 <div class="card"><h3 data-i="tt"></h3><p><a href="https://tiktok.com/@yosabpsychology" target="_blank" rel="noopener" data-i="open"></a></p></div>
@@ -360,6 +369,9 @@ $("#dt").min=new Date().toISOString().slice(0,10);
 $("#more").onclick=function(){expanded=!expanded;render()};
 (CONTENT.tiktok||[]).forEach(function(u){var m=u.match(/video\/(\d+)/);var bq=document.createElement("blockquote");bq.className="tiktok-embed";bq.setAttribute("cite",u);if(m)bq.setAttribute("data-video-id",m[1]);bq.appendChild(document.createElement("section"));$("#vids").appendChild(bq)});
 if((CONTENT.tiktok||[]).length){var ts=document.createElement("script");ts.src="https://www.tiktok.com/embed.js";ts.async=true;document.body.appendChild(ts)}
+var vs=[].slice.call(document.querySelectorAll("#vids .tiktok-embed")),vi=0;
+function vshow(){vs.forEach(function(el,k){var d=k-vi,on=d===0;el.classList.toggle("act",on);el.style.transform="translateX("+(d*92)+"%) scale("+(on?1:.8)+")";el.style.opacity=Math.abs(d)>1?0:(on?1:.35);el.style.zIndex=on?5:1;el.style.pointerEvents=on?"auto":"none"});document.querySelectorAll("#vdots i").forEach(function(x,k){x.classList.toggle("on",k===vi)})}
+if(vs.length){var dt=$("#vdots");vs.forEach(function(_,k){var i=document.createElement("i");i.onclick=function(){vi=k;vshow()};dt.appendChild(i)});vshow();$("#vp").onclick=function(){vi=(vi-1+vs.length)%vs.length;vshow()};$("#vn").onclick=function(){vi=(vi+1)%vs.length;vshow()}}else{$("#vcar").style.display="none"}
 $("#nbc").onclick=function(){$("#nb").value=""};
 $("#dt").addEventListener("click",function(){try{this.showPicker()}catch(e){}});
 var lastY=0;addEventListener("scroll",function(){var y=scrollY;document.querySelector("header").classList.toggle("hd",y>lastY&&y>90);lastY=y},{passive:true});
